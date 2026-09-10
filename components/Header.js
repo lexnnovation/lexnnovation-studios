@@ -71,6 +71,14 @@ export default function Header() {
   const isDark = theme === "dark";
   const pathname = usePathname();
 
+  // Campaign landing page: no header at all. Nothing here is functionally
+  // required — the logo is pure navigation and the theme still initializes
+  // correctly (light by default) via the inline script in the root layout,
+  // independent of this component. One CTA, no exits.
+  if (pathname.startsWith("/meta-business-support")) {
+    return null;
+  }
+
   return (
     <>
       {/* Floating pill nav — always visible with its own surface, not scroll-transparent.
