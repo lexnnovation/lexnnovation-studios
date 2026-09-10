@@ -50,7 +50,11 @@ const nextConfig = {
 
   // Allow loading dev resources (HMR, JS bundles) when testing on phones/other
   // devices over the LAN. Dev-only — has no effect on the production build.
-  allowedDevOrigins: ["192.168.0.129"],
+  // Update this whenever the Mac's LAN IP changes (DHCP can reassign it) —
+  // an unlisted origin gets a dead page: markup renders but zero JS runs, so
+  // anything client-side (IntersectionObserver reveals, the lead form) stays
+  // inert with no visible error.
+  allowedDevOrigins: ["192.168.0.129", "192.168.0.156"],
 
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

@@ -71,12 +71,21 @@ export default function Header() {
   const isDark = theme === "dark";
   const pathname = usePathname();
 
-  // Campaign landing page: no header at all. Nothing here is functionally
-  // required — the logo is pure navigation and the theme still initializes
-  // correctly (light by default) via the inline script in the root layout,
-  // independent of this component. One CTA, no exits.
+  // Campaign landing page: no header — just a small fixed theme toggle in the
+  // top-right corner, so a visitor whose saved preference is dark (from
+  // browsing the main site) can switch back to light without a full nav bar.
   if (pathname.startsWith("/meta-business-support")) {
-    return null;
+    return (
+      <div className="fixed right-4 top-4 z-50 sm:right-6 sm:top-6">
+        <button
+          onClick={toggleTheme}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          className="grid h-10 w-10 place-items-center rounded-full border border-zinc-200/70 bg-white text-zinc-600 shadow-sm transition hover:bg-zinc-100 dark:border-zinc-800/70 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"
+        >
+          {isDark ? <SunIcon className="h-5 w-5" /> : <MoonIcon className="h-5 w-5" />}
+        </button>
+      </div>
+    );
   }
 
   return (

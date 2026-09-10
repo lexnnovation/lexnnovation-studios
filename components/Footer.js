@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site, legalLinks, socials } from "@/lib/site";
 import ObfuscatedEmail from "@/components/ObfuscatedEmail";
 import { XIcon, LinkedInIcon } from "@/components/Icons";
@@ -6,6 +9,10 @@ import { XIcon, LinkedInIcon } from "@/components/Icons";
 const socialIcons = { x: XIcon, linkedin: LinkedInIcon };
 
 export default function Footer() {
+  const pathname = usePathname();
+  // Campaign landing page: no social links — one less exit off the funnel.
+  const showSocials = !pathname.startsWith("/meta-business-support");
+
   return (
     <footer className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950">
       <div className="mx-auto max-w-6xl px-5 py-12">
@@ -44,16 +51,18 @@ export default function Footer() {
                 <ObfuscatedEmail className="text-sm text-zinc-600 transition hover:text-brand-600 dark:text-zinc-400" />
               </li>
             </ul>
-            <div className="mt-4 flex gap-4">
-              {socials.map((s) => {
-                const Icon = socialIcons[s.icon];
-                return (
-                  <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-zinc-500 transition hover:text-brand-600">
-                    <Icon />
-                  </a>
-                );
-              })}
-            </div>
+            {showSocials && (
+              <div className="mt-4 flex gap-4">
+                {socials.map((s) => {
+                  const Icon = socialIcons[s.icon];
+                  return (
+                    <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="text-zinc-500 transition hover:text-brand-600">
+                      <Icon />
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 

@@ -1,4 +1,4 @@
-import { site, metaSupport } from "@/lib/site";
+import { metaSupport } from "@/lib/site";
 import { FeatureIcon } from "@/components/Icons";
 import Reveal from "@/components/Reveal";
 import TrackedLink from "@/components/TrackedLink";
@@ -25,24 +25,63 @@ export const metadata = {
   },
 };
 
+const checklistItems = [
+  "Business Portfolio set up",
+  "Business information reviewed",
+  "Documents ready",
+  "Verification submitted",
+];
+
+function VerificationCard() {
+  return (
+    <div className="relative mx-auto w-full max-w-sm">
+      {/* Large decorative badge behind the card — purely illustrative, not a real screenshot. */}
+      <div className="pointer-events-none absolute inset-0 -z-10 grid place-items-center text-brand-50 dark:text-brand-900/30">
+        <FeatureIcon name="shield" className="[&_svg]:h-80 [&_svg]:w-80" />
+      </div>
+      <div className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
+        <div className="flex items-center gap-3">
+          <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-900/30 dark:text-brand-400">
+            <FeatureIcon name="shield" className="[&_svg]:h-6 [&_svg]:w-6" />
+          </div>
+          <div>
+            <div className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">Verification readiness</div>
+            <div className="text-xs text-zinc-500">Example business</div>
+          </div>
+        </div>
+        <dl className="mt-5 space-y-3">
+          {checklistItems.map((item) => (
+            <div key={item} className="flex items-center gap-3 text-sm">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-brand-500 text-white">
+                <FeatureIcon name="check" className="[&_svg]:h-3 [&_svg]:w-3" />
+              </span>
+              <span className="text-zinc-700 dark:text-zinc-300">{item}</span>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <p className="mt-3 text-center text-xs text-zinc-400">Example of what we help you get ready</p>
+    </div>
+  );
+}
+
 export default function MetaBusinessSupportPage() {
   return (
     <>
       {/* Hero */}
       <section className="relative -mt-16 overflow-hidden">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_55%_at_70%_0%,rgba(16,185,129,0.14),transparent)]" />
-        <div className="flex flex-col items-center px-5 pb-16 pt-32 text-center sm:px-10 sm:pb-20 sm:pt-40">
+        <div className="flex flex-col items-center px-5 pb-16 pt-20 text-center sm:px-10 sm:pb-20 sm:pt-28">
           <span className="eyebrow reveal text-[11px] text-brand-700 dark:text-brand-400" style={{ animationDelay: "0s" }}>
             Free · No obligation
           </span>
-          <h1 className="display reveal mt-6 text-5xl sm:text-7xl" style={{ animationDelay: "0.1s" }}>
-            Get Free Meta Business Verification Support
+          <h1 className="display reveal mt-6 text-[3.5rem] sm:text-[5.25rem]" style={{ animationDelay: "0.1s" }}>
+            <span className="block">Get Free Meta Business</span>
+            <span className="block">Verification Support</span>
           </h1>
           <p className="mt-8 reveal max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400" style={{ animationDelay: "0.2s" }}>
-            We help businesses prepare their Meta Business setup, understand verification
-            requirements, review their business information, and troubleshoot common setup
-            issues — free of charge. Meta controls the final approval decision; we help you
-            prepare and get unstuck.
+            We help you get your Meta Business set up, verification-ready, and unstuck when
+            something goes wrong. It&rsquo;s faster, and free of charge.
           </p>
           <div className="mt-10 reveal flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.3s" }}>
             <TrackedLink
@@ -61,6 +100,9 @@ export default function MetaBusinessSupportPage() {
             >
               See Reciva AI
             </TrackedLink>
+          </div>
+          <div className="mt-16 reveal" style={{ animationDelay: "0.4s" }}>
+            <VerificationCard />
           </div>
         </div>
       </section>
@@ -149,11 +191,11 @@ export default function MetaBusinessSupportPage() {
             <p className="mt-6 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
               Getting your business properly set up on Meta is one part of the customer journey.
               The next challenge is responding quickly and consistently every time a customer
-              messages you — day or night.
+              messages you, day or night.
             </p>
             <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
-              That&rsquo;s where <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Reciva AI</strong>{" "}
-              — your WhatsApp AI receptionist — comes in.
+              That&rsquo;s where <strong className="font-semibold text-zinc-900 dark:text-zinc-100">Reciva AI</strong>,
+              your WhatsApp AI receptionist, comes in.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <TrackedLink
@@ -216,10 +258,10 @@ export default function MetaBusinessSupportPage() {
           <div className="overflow-hidden rounded-3xl bg-slate-900 px-8 py-14 text-center sm:px-16">
             <h2 className="display text-3xl text-white sm:text-[2.5rem]">Ready to get free support?</h2>
             <p className="mx-auto mt-4 max-w-xl text-base text-zinc-300">
-              Tell us about your business and we&rsquo;ll follow up on WhatsApp — free, with no
-              obligation to use anything else.
+              Tell us about your business and we&rsquo;ll follow up on WhatsApp. It&rsquo;s free,
+              with no obligation to use anything else.
             </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <div className="mt-8 flex justify-center">
               <TrackedLink
                 href="#apply"
                 event="free_support_cta_click"
@@ -228,14 +270,6 @@ export default function MetaBusinessSupportPage() {
               >
                 Get Free Support
               </TrackedLink>
-              <a
-                href={site.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full rounded-full border border-white/25 px-7 py-3 text-center text-sm font-semibold text-white transition hover:bg-white/10 sm:w-auto"
-              >
-                Chat on WhatsApp
-              </a>
             </div>
           </div>
         </Reveal>
