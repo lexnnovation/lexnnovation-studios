@@ -64,6 +64,32 @@ const icons = {
       <path d="M8 16v-4M12 16v-7M16 16v-2.5" />
     </svg>
   ),
+  shield: (
+    <svg {...base}>
+      <path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 8.5-4.1-.9-7-4.3-7-8.5V6l7-3z" />
+      <path d="M9.2 12.2l1.9 1.9 3.7-3.9" />
+    </svg>
+  ),
+  check: (
+    <svg {...base}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M8.5 12.3l2.4 2.4 4.6-4.9" />
+    </svg>
+  ),
+  document: (
+    <svg {...base}>
+      <path d="M13.5 3.5H7a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 7 20.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5l-5-5z" />
+      <path d="M13.5 3.5v5h5" />
+      <path d="M9 13h6M9 16.5h4" />
+    </svg>
+  ),
+  help: (
+    <svg {...base}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M9.8 9.8a2.2 2.2 0 1 1 2.9 2.1c-.6.2-1 .8-1 1.4v.4" />
+      <path d="M12 16.8h.01" />
+    </svg>
+  ),
 };
 
 export function LinkedInIcon({ className = "" }) {
