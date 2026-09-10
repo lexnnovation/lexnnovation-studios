@@ -117,19 +117,19 @@ export default function Home() {
           </span>
           <h1 className="display reveal mt-8" style={{ animationDelay: "0.1s" }}>
             {/* Mobile-only arrangement — separate from tablet/desktop below. */}
-            <span className="block text-6xl sm:hidden">Your</span>
-            <span className="block text-6xl text-brand-600 sm:hidden">WhatsApp</span>
-            <span className="block text-6xl text-brand-600 sm:hidden">Receptionist</span>
-            <span className="block text-6xl sm:hidden">that never sleeps – so you can.</span>
+            <span className="block text-[3.5625rem] sm:hidden">Your</span>
+            <span className="block text-[3.5625rem] text-brand-600 sm:hidden">WhatsApp</span>
+            <span className="block text-[3.5625rem] text-brand-600 sm:hidden">Receptionist</span>
+            <span className="block text-[3.5625rem] sm:hidden">that never sleeps – so you can.</span>
 
-            {/* Tablet and up — unchanged. */}
-            <span className="hidden sm:block sm:text-8xl lg:text-[7.5rem]">
+            {/* Tablet and up — tablet is 5% smaller than the original text-8xl; desktop is a fixed 100px. */}
+            <span className="hidden sm:block sm:text-[5.7rem] lg:text-[6.25rem]">
               Your <span className="text-brand-600">WhatsApp</span>
             </span>
-            <span className="hidden sm:block sm:text-8xl lg:text-[7.5rem]">
+            <span className="hidden sm:block sm:text-[5.7rem] lg:text-[6.25rem]">
               <span className="text-brand-600">Receptionist</span> that
             </span>
-            <span className="hidden sm:block sm:text-8xl lg:text-[7.5rem]">never sleeps – so you can.</span>
+            <span className="hidden sm:block sm:text-[5.7rem] lg:text-[6.25rem]">never sleeps – so you can.</span>
           </h1>
           <p
             className="mt-8 reveal max-w-2xl text-xl leading-relaxed text-zinc-600 dark:text-zinc-400 lg:max-w-4xl"
