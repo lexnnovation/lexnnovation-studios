@@ -19,22 +19,6 @@ export function RecivaLogo({ className = "", markClassName = "h-8 w-auto", showN
   );
 }
 
-// Reciva AI wordmark logo (rounded square mark + name). Recreated from the brand guide.
-export function ReciaMark({ className = "", showName = true }) {
-  return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
-      <span
-        className="grid h-9 w-9 place-items-center rounded-xl font-display text-lg font-bold text-white"
-        style={{ background: "linear-gradient(135deg, #34d399 0%, #059669 100%)" }}
-        aria-hidden="true"
-      >
-        R
-      </span>
-      {showName && <span className="font-display text-xl font-bold tracking-tight">Reciva AI</span>}
-    </span>
-  );
-}
-
 const base = {
   viewBox: "0 0 24 24",
   fill: "none",

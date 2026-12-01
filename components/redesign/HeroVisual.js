@@ -109,7 +109,7 @@ const scenarios = [
   },
 ];
 
-function LeadCard({ lead }) {
+export function LeadCard({ lead }) {
   return (
     <div className="w-[200px] rounded-2xl border border-ink-900/5 bg-white/90 p-3.5 shadow-[0_24px_48px_-16px_rgba(7,11,18,0.25)] backdrop-blur-xl dark:border-white/10 dark:bg-ink-800/70 dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)]">
       <div className="flex items-center gap-2.5">

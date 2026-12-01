@@ -1,8 +1,6 @@
 import { RecivaLogo } from "@/components/Icons";
-import { site, app, trustBadges } from "@/lib/site";
+import { site, getStartedUrl, trustBadges } from "@/lib/site";
 import HeroVisual from "@/components/redesign/HeroVisual";
-
-const SIGNUP_URL = app.signupUrl;
 
 function WhatsAppGlyph({ className = "h-5 w-5" }) {
   return (
@@ -12,9 +10,9 @@ function WhatsAppGlyph({ className = "h-5 w-5" }) {
   );
 }
 
-export function Hero() {
+export function Hero({ className = "" }) {
   return (
-    <section className="grain relative isolate overflow-hidden">
+    <section className={`grain relative isolate overflow-hidden ${className}`}>
       {/* Aurora: two blurred emerald lights drifting slowly. Subtle in light mode, a real glow in dark. */}
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div className="aurora-a absolute right-[-10%] top-[-15%] h-[38rem] w-[38rem] rounded-full bg-brand-300/30 blur-[110px] dark:bg-brand-500/25" />
@@ -63,7 +61,9 @@ export function Hero() {
             style={{ animationDelay: "0.24s" }}
           >
             <a
-              href={SIGNUP_URL}
+              href={getStartedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-8 py-4 text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(5,150,105,0.7),inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-brand-500"
             >
               Get started
@@ -122,7 +122,9 @@ export function FinalCta() {
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href={SIGNUP_URL}
+            href={getStartedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
             className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-4 text-base font-semibold text-ink-950 shadow-[0_10px_40px_-8px_rgba(16,185,129,0.8)] transition hover:bg-brand-400 sm:w-auto"
           >
             Get started

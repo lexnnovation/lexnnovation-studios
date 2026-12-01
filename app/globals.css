@@ -103,6 +103,20 @@
   animation: dot-drift 4s linear infinite, dot-sweep 8s ease-in-out infinite;
 }
 
+/* New lead notification swiping down onto the front of the stack. */
+@keyframes notify-in {
+  from { transform: translateY(-46px) scale(0.96); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+.notify-in { animation: notify-in 0.125s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* "Now" line sweeping across the 24-hour Reciva track. */
+@keyframes clock-sweep {
+  from { left: 0%; }
+  to { left: 100%; }
+}
+.clock-sweep { animation: clock-sweep 9s linear infinite; }
+
 /* WhatsApp typing indicator: three dots that brighten and lift in turn. */
 @keyframes wa-typing {
   0%, 60%, 100% { opacity: 0.35; transform: translateY(0) scale(0.9); }
@@ -111,7 +125,7 @@
 .wa-dot { animation: wa-typing 1.2s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float, .animate-float-slow, .aurora-a, .aurora-b, .dot-grid, .dot-glow { animation: none !important; }
+  .animate-float, .animate-float-slow, .aurora-a, .aurora-b, .dot-grid, .dot-glow, .clock-sweep, .notify-in { animation: none !important; }
 }
 
 html {
@@ -202,15 +216,31 @@ body {
   animation: marquee 55s linear infinite;
 }
 
-.marquee-viewport:hover .marquee-track {
+/* Business-type chip rows: quicker, and the second row runs the other way. */
+.marquee-track-fast,
+.marquee-track-reverse {
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee-track-reverse {
+  animation-direction: reverse;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:hover .marquee-track-fast,
+.marquee-viewport:hover .marquee-track-reverse {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .marquee-track,
+  .marquee-track-fast,
+  .marquee-track-reverse {
     animation: none;
   }
-  .marquee-track > *:nth-child(2) {
+  .marquee-track > *:nth-child(2),
+  .marquee-track-fast > *:nth-child(2),
+  .marquee-track-reverse > *:nth-child(2) {
     display: none;
   }
 }

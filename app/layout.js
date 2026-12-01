@@ -46,13 +46,11 @@ export const metadata = {
     siteName: site.name,
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
-    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} — ${site.tagline}`,
     description: site.description,
-    images: ["/og.png"],
   },
   alternates: { canonical: site.url },
 };
@@ -63,7 +61,7 @@ const themeScript = `(function(){try{if(localStorage.getItem('theme')==='dark'){
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${googleSansFlex.variable} ${fraunces.variable} h-full`}>
-      <body suppressHydrationWarning className="flex min-h-full flex-col overflow-x-hidden bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+      <body suppressHydrationWarning className="flex min-h-full flex-col overflow-x-hidden bg-[#f7f8f6] text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${analytics.gaId}`} strategy="afterInteractive" />
         <Script id="ga-init" strategy="afterInteractive">

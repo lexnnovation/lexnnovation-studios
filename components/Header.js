@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navLinks, app, site } from "@/lib/site";
+import { navLinks, getStartedUrl } from "@/lib/site";
 import { RecivaLogo } from "@/components/Icons";
 
 function SunIcon(props) {
@@ -42,7 +42,10 @@ export function NavBar({ floating = false, scrolled = true, isDark = false, onTo
     <div
       className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-3 py-2.5 transition-all duration-300 sm:px-4 ${
         scrolled
-          ? "border-ink-900/[0.07] bg-white shadow-[0_8px_30px_-12px_rgba(7,11,18,0.18)] md:bg-white/75 md:backdrop-blur-xl dark:border-white/10 dark:bg-ink-900 dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] md:dark:bg-ink-900/70"
+          ? // Phones: a solid bar that carries the hero's look (emerald-tinted off-white in
+            // light mode, emerald glow on navy in dark). No backdrop-blur on mobile: it
+            // breaks tap targets in WebKit. md+: the frosted glass pill.
+            "border-ink-900/[0.06] bg-[#f7f8f6] bg-[radial-gradient(120%_160%_at_30%_0%,rgba(16,185,129,0.14),transparent_65%)] shadow-[0_8px_24px_-14px_rgba(7,11,18,0.25)] dark:border-white/[0.06] dark:bg-ink-950 dark:bg-[radial-gradient(120%_160%_at_30%_0%,rgba(16,185,129,0.32),transparent_65%)] dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] md:border-ink-900/[0.07] md:bg-white/75 md:bg-none md:shadow-[0_8px_30px_-12px_rgba(7,11,18,0.18)] md:backdrop-blur-xl md:dark:border-white/10 md:dark:bg-ink-900/70 md:dark:bg-none"
           : "border-transparent bg-transparent"
       } ${floating ? "" : "relative"}`}
     >
@@ -73,13 +76,9 @@ export function NavBar({ floating = false, scrolled = true, isDark = false, onTo
       <div className="flex items-center gap-1 sm:gap-1.5">
         <ThemeButton isDark={isDark} onClick={onToggleTheme} />
         <a
-          href={app.loginUrl}
-          className="hidden rounded-full px-4 py-2 text-sm font-semibold text-ink-700 transition hover:bg-ink-900/5 sm:inline-block dark:text-ink-200 dark:hover:bg-white/10"
-        >
-          Log in
-        </a>
-        <a
-          href={app.signupUrl}
+          href={getStartedUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="group hidden items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-[0_6px_20px_-8px_rgba(5,150,105,0.8),inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-brand-500 sm:inline-flex"
         >
           Get started
@@ -202,28 +201,15 @@ export default function Header() {
             })}
           </nav>
 
-          <div className="mt-auto flex flex-col gap-3 pb-6 pt-10">
+          <div className="flex flex-col gap-3 pb-6 pt-8">
             <a
-              href={app.signupUrl}
+              href={getStartedUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full bg-brand-600 px-5 py-4 text-center text-base font-semibold text-white shadow-[0_10px_30px_-10px_rgba(5,150,105,0.7)]"
             >
               Get started →
             </a>
-            <a
-              href={app.loginUrl}
-              className="rounded-full border border-ink-900/10 bg-white px-5 py-4 text-center text-base font-semibold text-ink-800 dark:border-white/10 dark:bg-white/5 dark:text-white"
-            >
-              Log in
-            </a>
-            <div className="mt-2 flex items-center justify-between text-sm text-ink-500 dark:text-ink-300">
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="font-medium hover:text-brand-600">
-                Chat with us on WhatsApp
-              </a>
-              <button onClick={toggleTheme} className="flex items-center gap-2 font-medium">
-                {isDark ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
-                {isDark ? "Light" : "Dark"}
-              </button>
-            </div>
           </div>
         </div>
       </div>
