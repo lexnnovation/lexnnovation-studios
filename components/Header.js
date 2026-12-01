@@ -40,12 +40,12 @@ function ThemeButton({ isDark, onClick }) {
 export function NavBar({ floating = false, scrolled = true, isDark = false, onToggleTheme, onOpenMenu, pathname = "/" }) {
   return (
     <div
-      className={`mx-auto flex max-w-7xl items-center justify-between rounded-full border px-3 py-2.5 transition-all duration-300 sm:px-4 ${
+      className={`mx-auto flex max-w-7xl items-center justify-between border-b px-4 py-3 transition-all duration-300 md:rounded-full md:border md:px-4 md:py-2.5 ${
         scrolled
           ? // Phones: a solid bar that carries the hero's look (emerald-tinted off-white in
             // light mode, emerald glow on navy in dark). No backdrop-blur on mobile: it
             // breaks tap targets in WebKit. md+: the frosted glass pill.
-            "border-ink-900/[0.06] bg-[#f7f8f6] bg-[radial-gradient(120%_160%_at_30%_0%,rgba(16,185,129,0.14),transparent_65%)] shadow-[0_8px_24px_-14px_rgba(7,11,18,0.25)] dark:border-white/[0.06] dark:bg-ink-950 dark:bg-[radial-gradient(120%_160%_at_30%_0%,rgba(16,185,129,0.32),transparent_65%)] dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] md:border-ink-900/[0.07] md:bg-white/75 md:bg-none md:shadow-[0_8px_30px_-12px_rgba(7,11,18,0.18)] md:backdrop-blur-xl md:dark:border-white/10 md:dark:bg-ink-900/70 md:dark:bg-none"
+            "border-ink-900/[0.06] bg-[#f7f8f6] bg-[radial-gradient(120%_160%_at_30%_0%,rgba(16,185,129,0.14),transparent_65%)] shadow-none dark:border-white/[0.06] dark:bg-ink-950 dark:bg-[radial-gradient(120%_160%_at_30%_0%,rgba(16,185,129,0.22),transparent_65%)] dark:shadow-none md:dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] md:border-ink-900/[0.07] md:bg-white/75 md:bg-none md:shadow-[0_8px_30px_-12px_rgba(7,11,18,0.18)] md:backdrop-blur-xl md:dark:border-white/10 md:dark:bg-ink-900/70 md:dark:bg-none"
           : "border-transparent bg-transparent"
       } ${floating ? "" : "relative"}`}
     >
@@ -147,7 +147,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <header className="fixed inset-x-0 top-0 z-50 md:px-5 md:pt-4">
         <NavBar
           floating
           scrolled={scrolled}
