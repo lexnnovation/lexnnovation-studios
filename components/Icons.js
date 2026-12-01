@@ -1,3 +1,24 @@
+// Reciva AI logo — the official mark artwork. tone="auto" swaps the dark mark
+// (light mode) for the glass mark (dark mode); tone="light" always uses the glass
+// mark, for surfaces that stay dark in both themes.
+export function RecivaLogo({ className = "", markClassName = "h-8 w-auto", showName = true, tone = "auto" }) {
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      {tone === "auto" && (
+        <img src="/reciva/mark-dark.png" alt="" width={512} height={415} className={`${markClassName} dark:hidden`} />
+      )}
+      <img
+        src="/reciva/mark-light.png"
+        alt=""
+        width={512}
+        height={411}
+        className={`${markClassName} ${tone === "auto" ? "hidden dark:block" : ""}`}
+      />
+      {showName && <span className="font-display text-xl font-bold tracking-tight">Reciva AI</span>}
+    </span>
+  );
+}
+
 // Reciva AI wordmark logo (rounded square mark + name). Recreated from the brand guide.
 export function ReciaMark({ className = "", showName = true }) {
   return (

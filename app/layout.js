@@ -1,4 +1,4 @@
-import { Google_Sans_Flex } from "next/font/google";
+import { Google_Sans_Flex, Fraunces } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -13,6 +13,17 @@ const googleSansFlex = Google_Sans_Flex({
   variable: "--font-gsflex",
   display: "swap",
 });
+
+// Accent serif, italic only: used for a few highlighted words in display headlines.
+// Variable weight so the accent can match the bold sans around it.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: "variable",
+  style: "italic",
+  axes: ["opsz", "SOFT"],
+  variable: "--font-accent",
+  display: "swap",
+})
 
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -51,7 +62,7 @@ const themeScript = `(function(){try{if(localStorage.getItem('theme')==='dark'){
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${googleSansFlex.variable} h-full`}>
+    <html lang="en" suppressHydrationWarning className={`${googleSansFlex.variable} ${fraunces.variable} h-full`}>
       <body suppressHydrationWarning className="flex min-h-full flex-col overflow-x-hidden bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${analytics.gaId}`} strategy="afterInteractive" />
