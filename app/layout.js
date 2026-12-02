@@ -59,7 +59,7 @@ const themeScript = `(function(){try{if(localStorage.getItem('theme')==='dark'){
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className={`${googleSansFlex.variable} ${fraunces.variable} h-full`}>
-      <body suppressHydrationWarning className="flex min-h-full flex-col overflow-x-hidden bg-[#f7f8f6] text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50">
+      <body suppressHydrationWarning className="flex min-h-full flex-col overflow-x-clip bg-[#f7f8f6] text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <Script src={`https://www.googletagmanager.com/gtag/js?id=${analytics.gaId}`} strategy="afterInteractive" />
         <Script id="ga-init" strategy="afterInteractive">

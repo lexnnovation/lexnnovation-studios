@@ -82,6 +82,11 @@
 
 html {
   scroll-behavior: smooth;
+  /* Never let anything widen the page sideways. Android Chrome ignores
+     overflow-x on <body> alone, then shifts/zooms the viewport (and fixed
+     header) when something pokes past the edge. clip (not hidden) keeps
+     position: sticky working. */
+  overflow-x: clip;
 }
 
 body {

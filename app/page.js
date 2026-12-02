@@ -442,7 +442,9 @@ export default function Home() {
       </section>
 
       {/* Why Reciva AI: pillars + the lead that lands while you're away */}
-      <section className="border-y border-ink-900/[0.06] bg-white/60 dark:border-white/[0.06] dark:bg-ink-900/30">
+      {/* overflow-x-clip: the lead card slides in from the right; without this its
+          start position pokes past the screen edge on phones. */}
+      <section className="overflow-x-clip border-y border-ink-900/[0.06] bg-white/60 dark:border-white/[0.06] dark:bg-ink-900/30">
         <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Why Reciva AI">
