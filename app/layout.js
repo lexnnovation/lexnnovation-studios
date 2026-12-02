@@ -9,18 +9,16 @@ import { site, analytics } from "@/lib/site";
 // two typefaces: black (900) for display, regular (400-500) for body.
 const googleSansFlex = Google_Sans_Flex({
   subsets: ["latin"],
-  axes: ["opsz", "wdth", "GRAD"],
   variable: "--font-gsflex",
   display: "swap",
 });
 
 // Accent serif, italic only: used for a few highlighted words in display headlines.
-// Variable weight so the accent can match the bold sans around it.
+// Only the one cut we use (bold italic) to keep the download small.
 const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: "variable",
+  weight: "700",
   style: "italic",
-  axes: ["opsz", "SOFT"],
   variable: "--font-accent",
   display: "swap",
 })

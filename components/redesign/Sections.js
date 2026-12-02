@@ -12,18 +12,14 @@ function WhatsAppGlyph({ className = "h-5 w-5" }) {
 
 export function Hero({ className = "" }) {
   return (
-    <section className={`grain relative isolate overflow-hidden ${className}`}>
-      {/* Aurora: two blurred emerald lights drifting slowly. Subtle in light mode, a real glow in dark. */}
-      <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div className="aurora-a absolute right-[-10%] top-[-15%] h-[38rem] w-[38rem] rounded-full bg-brand-300/30 blur-[110px] dark:bg-brand-500/25" />
-        <div className="aurora-b absolute bottom-[-25%] right-[20%] h-[30rem] w-[30rem] rounded-full bg-teal-200/40 blur-[110px] dark:bg-teal-500/15" />
-        <div className="aurora-b absolute left-[-15%] top-[10%] h-[26rem] w-[26rem] rounded-full bg-brand-100/60 blur-[100px] [animation-delay:-9s] dark:bg-brand-700/15" />
-        {/* animated dot grid + the emerald glow that sweeps across it */}
-        <div className="dot-grid" />
-        <div className="dot-glow">
-          <div className="dot-glow-inner" />
-        </div>
-      </div>
+    <section className={`relative isolate overflow-hidden ${className}`}>
+      {/* Static background, cheap to draw: soft emerald glows as plain gradients
+          (no blur filters) and a faint dot grid. Nothing animates. */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(40%_50%_at_85%_10%,rgba(110,231,183,0.30),transparent_70%),radial-gradient(35%_45%_at_70%_90%,rgba(153,246,228,0.30),transparent_70%),radial-gradient(35%_45%_at_0%_30%,rgba(209,250,229,0.6),transparent_70%)] dark:bg-[radial-gradient(40%_50%_at_85%_10%,rgba(16,185,129,0.22),transparent_70%),radial-gradient(35%_45%_at_70%_90%,rgba(20,184,166,0.12),transparent_70%),radial-gradient(35%_45%_at_0%_30%,rgba(4,120,87,0.14),transparent_70%)]"
+        aria-hidden="true"
+      />
+      <div className="dot-grid -z-10" aria-hidden="true" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 pb-24 pt-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] xl:grid-cols-[1.15fr_0.85fr] lg:pb-32 lg:pt-28">
         <div className="text-center lg:text-left">
@@ -106,7 +102,7 @@ export function Hero({ className = "" }) {
 export function FinalCta() {
   return (
     <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-      <div className="grain relative isolate overflow-hidden rounded-[2.5rem] bg-ink-950 px-6 py-20 text-center ring-1 ring-ink-900/5 sm:px-16 sm:py-24 dark:bg-ink-900 dark:ring-brand-400/25 dark:shadow-[0_0_120px_-30px_rgba(16,185,129,0.45)]">
+      <div className="relative isolate overflow-hidden rounded-[2.5rem] bg-ink-950 px-6 py-20 text-center ring-1 ring-ink-900/5 sm:px-16 sm:py-24 dark:bg-ink-900 dark:ring-brand-400/25 dark:shadow-[0_0_120px_-30px_rgba(16,185,129,0.45)]">
         <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(55%_70%_at_50%_100%,rgba(16,185,129,0.35),transparent_70%)] dark:bg-[radial-gradient(60%_80%_at_50%_100%,rgba(16,185,129,0.5),transparent_70%)]" />
         <img
           src="/reciva/mark-light.png"
