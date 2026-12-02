@@ -20,7 +20,9 @@ export function Hero({ className = "" }) {
         <div className="aurora-b absolute left-[-15%] top-[10%] h-[26rem] w-[26rem] rounded-full bg-brand-100/60 blur-[100px] [animation-delay:-9s] dark:bg-brand-700/15" />
         {/* animated dot grid + the emerald glow that sweeps across it */}
         <div className="dot-grid" />
-        <div className="dot-glow" />
+        <div className="dot-glow">
+          <div className="dot-glow-inner" />
+        </div>
       </div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 pb-24 pt-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] xl:grid-cols-[1.15fr_0.85fr] lg:pb-32 lg:pt-28">

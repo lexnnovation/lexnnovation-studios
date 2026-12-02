@@ -198,7 +198,9 @@ function AroundTheClock() {
           <span className="w-16 shrink-0 text-xs font-semibold text-brand-600 sm:w-20 dark:text-brand-400">Reciva AI</span>
           <div className="relative h-7 flex-1 overflow-hidden rounded-full bg-gradient-to-r from-brand-600 via-brand-400 to-brand-600 shadow-[0_6px_24px_-8px_rgba(16,185,129,0.7)]">
             <span className="absolute inset-0 flex items-center justify-center text-[10px] font-semibold text-white">Always on · 24/7</span>
-            <span className="clock-sweep absolute inset-y-0 w-px bg-white/90 shadow-[0_0_10px_2px_rgba(255,255,255,0.7)]" />
+            <span className="clock-sweep absolute inset-0">
+              <span className="absolute inset-y-0 left-0 w-px bg-white/90 shadow-[0_0_10px_2px_rgba(255,255,255,0.7)]" />
+            </span>
           </div>
         </div>
       </div>

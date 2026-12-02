@@ -111,7 +111,7 @@ const scenarios = [
 
 export function LeadCard({ lead }) {
   return (
-    <div className="w-[200px] rounded-2xl border border-ink-900/5 bg-white/90 p-3.5 shadow-[0_24px_48px_-16px_rgba(7,11,18,0.25)] backdrop-blur-xl dark:border-white/10 dark:bg-ink-800/70 dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)]">
+    <div className="w-[200px] rounded-2xl border border-ink-900/5 bg-white p-3.5 shadow-[0_24px_48px_-16px_rgba(7,11,18,0.25)] dark:border-white/10 dark:bg-ink-800 dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.6)]">
       <div className="flex items-center gap-2.5">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-500 text-xs font-bold text-white">
           {lead.initials}
@@ -172,7 +172,7 @@ export default function HeroVisual() {
           bubbles={s.bubbles}
         />
 
-        <div className="animate-float absolute -right-16 top-48 z-10 hidden w-fit rounded-2xl border border-ink-900/5 bg-white/90 px-4 py-3 shadow-[0_20px_40px_-16px_rgba(7,11,18,0.25)] backdrop-blur-xl md:block lg:hidden xl:block dark:border-white/10 dark:bg-ink-800/70">
+        <div className="animate-float absolute -right-16 top-48 z-10 hidden w-fit rounded-2xl border border-ink-900/5 bg-white px-4 py-3 shadow-[0_20px_40px_-16px_rgba(7,11,18,0.25)] md:block lg:hidden xl:block dark:border-white/10 dark:bg-ink-800">
           <div className="text-[11px] text-ink-400">Replied at</div>
           <div className="text-sm font-semibold text-ink-900 dark:text-white">
             {s.repliedAt} 🌙
