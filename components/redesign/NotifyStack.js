@@ -24,7 +24,7 @@ export default function NotifyStack() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setCount((c) => c + 1), 1800);
+    const t = setInterval(() => setCount((c) => c + 1), 2800);
     return () => clearInterval(t);
   }, []);
 
@@ -41,7 +41,7 @@ export default function NotifyStack() {
       {items.map(({ id, depth, lead }) => (
         <div
           key={id}
-          className={`absolute inset-x-0 top-7 transition-all duration-[125ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${depth === 0 && id > 0 ? "notify-in" : ""}`}
+          className={`absolute inset-x-0 top-7 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${depth === 0 && id > 0 ? "notify-in" : ""}`}
           style={{
             transform: `translateY(${-depth * 12}px) scale(${1 - depth * 0.05})`,
             opacity: depth >= DEPTHS ? 0 : 1,
@@ -49,7 +49,7 @@ export default function NotifyStack() {
           }}
         >
           <div
-            className={`flex items-center gap-3 rounded-2xl border p-3.5 transition-colors duration-[125ms] ${
+            className={`flex items-center gap-3 rounded-2xl border p-3.5 transition-colors duration-700 ${
               depth === 0
                 ? "border-ink-900/[0.06] bg-white shadow-[0_12px_30px_-12px_rgba(7,11,18,0.25)] dark:border-white/10 dark:bg-ink-800"
                 : depth === 1
@@ -57,7 +57,7 @@ export default function NotifyStack() {
                   : "border-transparent bg-ink-100 dark:bg-ink-800/80"
             }`}
           >
-            <div className={`flex min-w-0 items-center gap-3 transition-opacity duration-75 ${depth === 0 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`flex min-w-0 items-center gap-3 transition-opacity duration-500 ${depth === 0 ? "opacity-100" : "opacity-0"}`}>
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-500 text-white">
                 <FeatureIcon name="lead" className="[&_svg]:h-5 [&_svg]:w-5" />
               </span>
