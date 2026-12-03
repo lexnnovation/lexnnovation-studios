@@ -182,7 +182,7 @@ export default function HeroVisual() {
           </div>
         </div>
 
-        <div className="animate-float-slow absolute -left-36 top-44 z-10 hidden md:block lg:hidden xl:block">
+        <div className="animate-float-slow absolute -left-36 top-44 xl:-left-20 z-10 hidden md:block lg:hidden xl:block">
           <LeadCard lead={s.lead} />
         </div>
       </div>
