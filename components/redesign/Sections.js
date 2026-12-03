@@ -40,9 +40,12 @@ export function Hero({ className = "" }) {
               Your <span className="accent-word">WhatsApp</span>
             </span>{" "}
             <span className="sm:block sm:whitespace-nowrap">
-              <span className="accent-word">Receptionist</span> that
+              <span className="accent-word">Receptionist</span>
+              <span className="lg:hidden"> that</span>
             </span>{" "}
-            <span className="sm:block sm:whitespace-nowrap">never sleeps,</span>{" "}
+            <span className="sm:block sm:whitespace-nowrap">
+              <span className="hidden lg:inline">that </span>never sleeps,
+            </span>{" "}
             <span className="sm:block sm:whitespace-nowrap">so you can.</span>
           </h1>
 
