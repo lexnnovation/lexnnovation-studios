@@ -50,7 +50,7 @@ export function Hero({ className = "" }) {
           </h1>
 
           <p
-            className="reveal mx-auto mt-7 max-w-xl text-lg leading-relaxed text-ink-500 lg:mx-0 dark:text-ink-300"
+            className="reveal mx-auto mt-7 max-w-xl text-base leading-relaxed sm:text-lg text-ink-500 lg:mx-0 dark:text-ink-300"
             style={{ animationDelay: "0.16s" }}
           >
             Reciva AI replies to your customers on WhatsApp in seconds, asks the right questions, and
