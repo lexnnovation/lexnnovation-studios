@@ -157,8 +157,9 @@ export default function HeroVisual() {
 
   // Product visual: phone with two cards tucked against its edges. They sit over
   // the empty wallpaper above the messages, so the conversation at the bottom of
-  // the chat stays visible. Shown where there's room (tablet single-column, wide
-  // desktop); hidden on phones and narrow laptops.
+  // the chat stays visible. On phones they're scaled down and tucked just inside
+  // the screen edge (nothing may stick out: the page clips sideways overflow).
+  // Hidden on narrow laptops, where the two-column layout has no room.
   return (
     <div className="reveal mx-auto" style={{ animationDelay: "0.2s" }}>
       {/* separate wrapper: the reveal animation would override this opacity toggle */}
@@ -172,7 +173,7 @@ export default function HeroVisual() {
           bubbles={s.bubbles}
         />
 
-        <div className="animate-float absolute -right-16 top-48 z-10 hidden w-fit rounded-2xl border border-ink-900/5 bg-white px-4 py-3 shadow-[0_20px_40px_-16px_rgba(7,11,18,0.25)] md:block lg:hidden xl:block dark:border-white/10 dark:bg-ink-800">
+        <div className="animate-float absolute -right-6 bottom-16 z-10 w-fit origin-bottom-right scale-[0.8] md:-right-16 md:bottom-auto md:top-48 md:scale-100 lg:hidden xl:block rounded-2xl border border-ink-900/5 bg-white px-4 py-3 shadow-[0_20px_40px_-16px_rgba(7,11,18,0.25)] dark:border-white/10 dark:bg-ink-800">
           <div className="text-[11px] text-ink-400">Replied at</div>
           <div className="text-sm font-semibold text-ink-900 dark:text-white">
             {s.repliedAt} 🌙
@@ -182,7 +183,7 @@ export default function HeroVisual() {
           </div>
         </div>
 
-        <div className="animate-float-slow absolute -left-36 top-44 z-10 hidden md:block lg:hidden xl:block">
+        <div className="animate-float-slow absolute -left-6 top-40 z-10 origin-top-left scale-[0.75] md:-left-36 md:top-44 md:scale-100 lg:hidden xl:block">
           <LeadCard lead={s.lead} />
         </div>
       </div>
