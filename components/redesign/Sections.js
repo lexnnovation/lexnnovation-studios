@@ -21,7 +21,7 @@ export function Hero({ className = "" }) {
       />
       <div className="dot-grid -z-10" aria-hidden="true" />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 pb-24 pt-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] xl:grid-cols-[1.15fr_0.85fr] lg:pb-32 lg:pt-28">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-5 pb-24 pt-20 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] xl:grid-cols-[1.15fr_0.85fr] lg:pb-32 lg:pt-28">
         <div className="text-center lg:text-left">
           <span className="reveal inline-flex items-center gap-2 rounded-full border border-ink-900/10 bg-white/70 py-1.5 pl-1.5 pr-4 text-xs font-medium text-ink-600 backdrop-blur dark:border-white/10 dark:bg-white/5 dark:text-ink-300">
             <span className="grid h-6 w-6 place-items-center rounded-full bg-ink-50 dark:bg-ink-800">
@@ -33,7 +33,7 @@ export function Hero({ className = "" }) {
           {/* Fixed line breaks from tablet up: Your WhatsApp / Receptionist that /
               never sleeps, / so you can. Phones wrap naturally. */}
           <h1
-            className="display reveal mt-7 text-[3.35rem] leading-[0.98] tracking-[-0.045em] text-ink-900 sm:text-[4.6rem] lg:text-[3.25rem] xl:text-[4.6rem] dark:text-white"
+            className="display reveal mt-7 text-[clamp(2.25rem,10.5vw,3.35rem)] leading-[0.98] tracking-[-0.045em] text-ink-900 sm:text-[4.6rem] lg:text-[3.25rem] xl:text-[4.6rem] dark:text-white"
             style={{ animationDelay: "0.08s" }}
           >
             <span className="sm:block sm:whitespace-nowrap">
