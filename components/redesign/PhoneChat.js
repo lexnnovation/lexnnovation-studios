@@ -144,15 +144,17 @@ export default function PhoneChat({ business, initials = "EL", bubbles }) {
           {/* chat body */}
           <div className="relative flex flex-1 flex-col overflow-hidden px-2.5 pb-2 pt-3">
             <div className="pointer-events-none absolute inset-0 opacity-[0.06] dark:opacity-[0.05] dark:invert" style={{ backgroundImage: doodle }} />
-            <div className="relative flex flex-1 flex-col">
-              <span className="mx-auto rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#54656f] shadow-sm dark:bg-[#182229] dark:text-[#8696a0]">
+            {/* justify-end + min-h-0: once the chat outgrows the screen, older
+                messages scroll off the top like a real chat, not off the bottom */}
+            <div className="relative flex min-h-0 flex-1 flex-col justify-end">
+              <span className="mx-auto shrink-0 rounded-lg bg-white/90 px-2.5 py-1 text-[11px] font-medium text-[#54656f] shadow-sm dark:bg-[#182229] dark:text-[#8696a0]">
                 Today
               </span>
-              <p className="mx-auto mt-2 max-w-[88%] rounded-lg bg-[#ffeecd] px-3 py-1.5 text-center text-[10.5px] leading-snug text-[#54656f] shadow-sm dark:bg-[#182229] dark:text-[#ffd279]">
+              <p className="mx-auto mt-2 max-w-[88%] shrink-0 rounded-lg bg-[#ffeecd] px-3 py-1.5 text-center text-[10.5px] leading-snug text-[#54656f] shadow-sm dark:bg-[#182229] dark:text-[#ffd279]">
                 This business uses a secure service from Meta to manage this chat. Tap to learn more.
               </p>
 
-              <div className="mt-auto flex flex-col gap-1.5 pt-3">
+              <div className="mt-auto flex shrink-0 flex-col gap-1.5 pt-3">
                 {shown.map((b, i) => {
                   const mine = b.from === "them";
                   const prevSame = i > 0 && shown[i - 1].from === b.from;

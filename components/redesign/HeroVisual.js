@@ -32,6 +32,22 @@ const scenarios = [
         text: "Perfect, noted ✅ Can I get your name so our team sends you options?",
         time: "11:52 PM",
       },
+      { from: "them", text: "Kofi Agyemang", time: "11:53 PM" },
+      {
+        from: "reciva",
+        text: "Thanks Kofi! 3 listings match. Our agent will send photos by 9am 🏡",
+        time: "11:53 PM",
+      },
+      {
+        from: "them",
+        text: "Wow, a reply this late? Thank you! 🙏",
+        time: "11:54 PM",
+      },
+      {
+        from: "reciva",
+        text: "Anytime! Good night 🌙",
+        time: "11:54 PM",
+      },
     ],
     lead: {
       name: "Kofi Agyemang",
@@ -61,8 +77,28 @@ const scenarios = [
       { from: "them", text: "Yes please, cash on delivery?", time: "2:19 AM" },
       {
         from: "reciva",
-        text: "Sure thing, that works. What's your delivery address?",
+        text: "Sure thing! What's your name and delivery address?",
         time: "2:19 AM",
+      },
+      {
+        from: "them",
+        text: "Ama Mensah, Osu, near Danquah Circle",
+        time: "2:21 AM",
+      },
+      {
+        from: "reciva",
+        text: "Order confirmed, Ama ✅ Delivery tomorrow before 2pm.",
+        time: "2:21 AM",
+      },
+      {
+        from: "them",
+        text: "Didn't expect a reply at 2am 😅 Thanks!",
+        time: "2:22 AM",
+      },
+      {
+        from: "reciva",
+        text: "Anytime! Enjoy the new kicks 👟",
+        time: "2:22 AM",
       },
     ],
     lead: {
@@ -93,8 +129,20 @@ const scenarios = [
       { from: "them", text: "Friday 10am please.", time: "4:36 AM" },
       {
         from: "reciva",
-        text: "You're booked 🦷 We'll send a reminder the day before. See you then!",
+        text: "Great! What name should I book it under?",
         time: "4:36 AM",
+      },
+      { from: "them", text: "Yaw Boateng", time: "4:37 AM" },
+      {
+        from: "reciva",
+        text: "You're booked, Yaw 🦷 Friday 10am. We'll remind you the day before.",
+        time: "4:37 AM",
+      },
+      { from: "them", text: "That was so easy. Thank you!", time: "4:38 AM" },
+      {
+        from: "reciva",
+        text: "See you Friday! 😊",
+        time: "4:38 AM",
       },
     ],
     lead: {
